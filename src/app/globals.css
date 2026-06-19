@@ -276,3 +276,113 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Mobile & Tablet Tab Bar styles */
+.mobile-tabs {
+  display: none;
+}
+
+/* Preview viewport and scaling wrapper styles */
+.preview-scale-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.preview-scale-container {
+  transform-origin: top center;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 1023px) {
+  .mobile-tabs {
+    display: flex;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-md);
+    padding: 0.25rem;
+    margin: 0.25rem 0.75rem 0.5rem;
+    gap: 0.25rem;
+    backdrop-filter: blur(12px);
+  }
+  
+  .mobile-tab-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  
+  .mobile-tab-btn.active {
+    color: var(--text-primary);
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+  }
+  
+  /* Responsive Panel Display based on tabs */
+  .left-column, .panel-list, .panel-edit, .panel-preview {
+    display: none !important;
+  }
+  
+  .left-column.active-tab, .panel-list.active-tab, .panel-edit.active-tab, .panel-preview.active-tab {
+    display: flex !important;
+    flex-direction: column;
+    height: 100% !important;
+  }
+  
+  .workspace-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Touch Device Input Optimizations (prevents iOS auto-zoom) */
+@media (max-width: 768px) {
+  .form-input, .form-textarea, .form-select {
+    font-size: 16px !important;
+    padding: 0.8rem 1rem;
+  }
+  .form-label {
+    font-size: 0.9rem;
+  }
+  .btn {
+    padding: 0.85rem 1.25rem; /* Larger tap targets */
+  }
+}
+
+/* Helper to hide text on small mobile screens */
+@media (max-width: 640px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+/* Responsive grid for form rows */
+.form-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 580px) {
+  .form-grid-2col {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+

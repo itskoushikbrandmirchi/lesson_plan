@@ -97,7 +97,7 @@ export const LessonPlanForm: React.FC<LessonPlanFormProps> = ({
         {renderSectionHeader("general", "1. General Information")}
         {activeSection === "general" && (
           <div style={{ padding: "0.75rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div className="form-grid-2col">
               <div className="form-group">
                 <label className="form-label">Board</label>
                 <input
@@ -146,7 +146,7 @@ export const LessonPlanForm: React.FC<LessonPlanFormProps> = ({
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div className="form-grid-2col">
               <div className="form-group">
                 <label className="form-label">Date / Week</label>
                 <input
