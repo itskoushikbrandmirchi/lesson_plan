@@ -270,62 +270,7 @@ export default function Home() {
 
         {/* Global Toolbar */}
         <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-          {/* Theme Selector */}
-          {/* <button
-            onClick={toggleTheme}
-            className="btn btn-secondary btn-icon"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "rgba(255, 255, 255, 0.05)",
-              border: "1px solid var(--panel-border)"
-            }}
-            title="Toggle Light/Dark Theme"
-          >
-            {isDarkMode ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#a5b4fc"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#fbbf24"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-            )}
-          </button> */}
 
-          {/* Logo Upload Box */}
-          {/* <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
-            <ImageIcon size={16} />
-            <span className="hidden-mobile">Change Logo</span>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleLogoUpload}
-              style={{ display: "none" }}
-            />
-          </label> */}
 
           {/* Download Compiled PDF */}
           <button
