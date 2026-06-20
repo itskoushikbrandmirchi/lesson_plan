@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { LessonPlan } from "../types";
-import { initialLessonPlans } from "../data/mockData";
+import { loadLessonPlans, saveLessonPlans } from "../lib/lessonPlansApi";
 import { LessonPlanForm } from "../components/LessonPlanForm";
 import { LessonPlanPreview } from "../components/LessonPlanPreview";
 import { PDFDocument } from "../components/PDFDocument";
@@ -21,12 +21,14 @@ import {
 } from "lucide-react";
 
 export default function Home() {
-  const [lessonPlans, setLessonPlans] = useState<LessonPlan[]>(initialLessonPlans);
-  const [activePlanId, setActivePlanId] = useState<string>(initialLessonPlans[0].id);
+  const [lessonPlans, setLessonPlans] = useState<LessonPlan[]>([]);
+  const [activePlanId, setActivePlanId] = useState<string>("");
   const [logoDataUrl, setLogoDataUrl] = useState<string>("");
   const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [isMounted, setIsMounted] = useState<boolean>(false);
+  const [isLoadingData, setIsLoadingData] = useState<boolean>(true);
+  const isInitialLoad = useRef(true);
 
   // Mobile & Tablet Responsive States
   const [mobileActiveTab, setMobileActiveTab] = useState<'list' | 'edit' | 'preview'>('edit');
@@ -40,7 +42,6 @@ export default function Home() {
   useEffect(() => {
     setIsMounted(true);
 
-    // Load default logo to Base64 to ensure embedding in client-side PDF
     const loadDefaultLogo = async () => {
       try {
         const response = await fetch("/mahendra_memorial_school_logo.png");
@@ -57,7 +58,38 @@ export default function Home() {
       }
     };
     loadDefaultLogo();
+
+    const loadData = async () => {
+      try {
+        const plans = await loadLessonPlans();
+        setLessonPlans(plans);
+        setActivePlanId(plans[0]?.id ?? "");
+      } catch (err) {
+        console.error("Failed to load lesson plans", err);
+      } finally {
+        setIsLoadingData(false);
+      }
+    };
+    loadData();
   }, []);
+
+  // Auto-save lesson plans to local data folder (debounced)
+  useEffect(() => {
+    if (isLoadingData) return;
+
+    if (isInitialLoad.current) {
+      isInitialLoad.current = false;
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      saveLessonPlans(lessonPlans).catch((err) => {
+        console.error("Failed to save lesson plans", err);
+      });
+    }, 800);
+
+    return () => clearTimeout(timer);
+  }, [lessonPlans, isLoadingData]);
 
   // Dynamic scale preview layout to fit client viewport on mobile/tablet devices
   useEffect(() => {
@@ -224,7 +256,7 @@ export default function Home() {
     }
   };
 
-  if (!isMounted) {
+  if (!isMounted || isLoadingData || lessonPlans.length === 0) {
     return (
       <div style={{
         display: "flex",
