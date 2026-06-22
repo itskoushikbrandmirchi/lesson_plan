@@ -14,8 +14,8 @@ function isValidLessonPlans(value: unknown): value is LessonPlan[] {
 
 export async function GET() {
   try {
-    const lessonPlans = await readLessonPlans();
-    return NextResponse.json({ lessonPlans });
+    const { lessonPlans, persisted } = await readLessonPlans();
+    return NextResponse.json({ lessonPlans, persisted });
   } catch (error) {
     console.error("Failed to read lesson plans", error);
     return NextResponse.json(
@@ -41,8 +41,10 @@ export async function PUT(request: Request) {
       );
     }
 
-    await writeLessonPlans((body as { lessonPlans: LessonPlan[] }).lessonPlans);
-    return NextResponse.json({ ok: true });
+    const persisted = await writeLessonPlans(
+      (body as { lessonPlans: LessonPlan[] }).lessonPlans
+    );
+    return NextResponse.json({ ok: true, persisted });
   } catch (error) {
     console.error("Failed to save lesson plans", error);
     return NextResponse.json(
